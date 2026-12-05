@@ -14,11 +14,12 @@
     const meta=document.createElement('meta');meta.name='theme-color';meta.content='#1446ff';document.head.appendChild(meta);
   }
 
+  const path=location.pathname.replace(/\/$/,'')||'/';
+
   // Non-home pages render the shared header directly in HTML, before scripts run.
   // The homepage retains its own static header. No JavaScript header replacement is used.
   const header=document.querySelector('#iw-site-header');
   if(header){
-    const path=location.pathname.replace(/\/$/,'')||'/';
     header.querySelectorAll('.iw-links a').forEach(a=>{
       if(a.getAttribute('href')===path)a.setAttribute('aria-current','page');
     });
