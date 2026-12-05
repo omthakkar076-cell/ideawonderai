@@ -431,6 +431,99 @@ footer .btn{background:linear-gradient(110deg,#fff,#eaf1ff);color:#1746d5;border
 </style>
 <script src="/brand/brand-consistency.js" defer></script>
 <link rel="stylesheet" href="/brand/brand-consistency.css">
+<style id="iw-home-shared-shell">
+/* Homepage shell only: match the shared interior-page header and footer.
+   The hero, scroll storytelling, GSAP/Three.js animations and page content remain untouched. */
+#nav{
+  height:72px!important;
+  min-height:72px!important;
+  background:#080d18!important;
+  background-image:none!important;
+  border-bottom:1px solid rgba(169,191,220,.18)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.12)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#nav .nav-in{
+  height:72px!important;
+  min-height:72px!important;
+  width:min(1240px,calc(100% - 48px))!important;
+  margin:0 auto!important;
+  gap:24px!important;
+}
+#nav .logo{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex:none!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#nav .logo:hover{transform:none!important;box-shadow:none!important}
+#nav .logo img{
+  display:block!important;
+  width:176px!important;
+  height:58px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  filter:none!important;
+}
+#nav .menu{gap:30px!important}
+#nav .menu a,#nav .menu .dd-t{
+  color:#fff!important;
+  font:500 14px 'Poppins',Arial,sans-serif!important;
+}
+#nav .burger{color:#fff!important}
+#nav .burger i{background:#fff!important}
+#nav .dd-m{
+  background:#101a31!important;
+  border:1px solid rgba(169,191,220,.25)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.28)!important;
+}
+#nav .dd-m a{color:#fff!important}
+#nav .dd-m a:hover{background:rgba(255,255,255,.1)!important}
+#footer{
+  background:#080d18!important;
+  background-image:none!important;
+  color:#fff!important;
+}
+#footer .logo{
+  display:inline-flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#footer .logo img{
+  display:block!important;
+  width:205px!important;
+  height:68px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  filter:none!important;
+}
+@media(max-width:1020px){
+  #nav .nav-in{width:calc(100% - 32px)!important;min-height:72px!important}
+  #nav .logo img{width:158px!important;height:52px!important}
+  #nav .menu{background:#080d18!important}
+  #nav .menu a,#nav .menu .dd-t{color:#fff!important}
+}
+@media(max-width:560px){
+  #nav .logo img{width:158px!important;height:52px!important}
+}
+</style>
 </head>
 <body id="top">
 <canvas id="scene" aria-hidden="true"></canvas>
