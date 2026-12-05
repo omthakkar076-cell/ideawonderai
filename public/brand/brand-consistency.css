@@ -102,3 +102,40 @@ body{padding-top:0!important}
  .iw-breadcrumb{margin-top:70px;padding:11px 18px}
  .iw-breadcrumb-inner{font-size:11px;gap:7px}
 }
+
+
+/* Stable first paint: do not hide or translate content while observers initialize. */
+.rv,
+.rv.in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0s !important;
+}
+.split .w span,
+.split.in .w span {
+  transform: none !important;
+  transition: none !important;
+}
+h1 {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Keep the homepage's scroll-driven storytelling, but remove entrance-only motion. */
+html.motion .film-copy .eyebrow,
+html.motion .caps,
+html.motion .film-copy .lead,
+html.motion #cta-left,
+html.motion .film-copy .tags,
+html.motion #film-cam,
+html.motion [data-reveal],
+html.motion [data-stagger] > *,
+html.motion .sec-head > *,
+html.motion .cta .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
