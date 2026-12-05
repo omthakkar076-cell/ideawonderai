@@ -4,35 +4,30 @@
     const l=document.createElement('link'); l.rel='stylesheet'; l.href=css; l.dataset.iwBrand='1'; document.head.appendChild(l);
   }
 
-  const transitionStyle=document.createElement('style');
-  transitionStyle.textContent=`
-    #iw-page-transition{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s ease;pointer-events:none}
-    #iw-page-transition.iw-show{opacity:1;visibility:visible;pointer-events:auto}
-    #iw-page-transition .iw-loader{display:flex;flex-direction:column;align-items:center;gap:14px;color:#17213a;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em}
-    #iw-page-transition img{width:180px;height:auto;object-fit:contain}
-    #iw-page-transition .iw-spinner{width:26px;height:26px;border:3px solid #dce6ff;border-top-color:#1446ff;border-radius:50%;animation:iwspin .7s linear infinite}
-    @keyframes iwspin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){#iw-page-transition{transition:none}#iw-page-transition .iw-spinner{animation:none}}
-  `;
-  document.head.appendChild(transitionStyle);
-  function showPageTransition(){
-    if(document.getElementById('iw-page-transition'))return;
-    const layer=document.createElement('div');layer.id='iw-page-transition';layer.setAttribute('role','status');layer.setAttribute('aria-label','Loading page');
-    layer.innerHTML='<div class="iw-loader"><img src="/brand/ideawonder-logo-horizontal.webp" alt="IdeaWonder AI"><span class="iw-spinner" aria-hidden="true"></span><span>LOADING</span></div>';
-    document.body.appendChild(layer);
-    requestAnimationFrame(()=>layer.classList.add('iw-show'));
+  // Keep navigation native and immediate; do not cover pages with an artificial loader.
+  // Warm same-origin destinations when a visitor shows clear intent to navigate.
+  const prefetched = new Set();
+  function prefetchPage(url) {
+    if (url.origin !== location.origin || url.pathname === location.pathname || prefetched.has(url.href)) return;
+    if (!/^https?:$/.test(url.protocol)) return;
+    prefetched.add(url.href);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = url.href;
+    link.as = 'document';
+    document.head.appendChild(link);
   }
-  document.addEventListener('click',event=>{
-    const anchor=event.target.closest&&event.target.closest('a[href]');
-    if(!anchor||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    if((anchor.target&&anchor.target!=='_self')||anchor.hasAttribute('download'))return;
-    const url=new URL(anchor.href,location.href);
-    if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
-    if(url.hash&&url.pathname===location.pathname)return;
-    showPageTransition();
-  },true);
-  window.addEventListener('pageshow',()=>{const layer=document.getElementById('iw-page-transition');if(layer)layer.remove()});
-
+  document.addEventListener('pointerover', event => {
+    const anchor = event.target.closest && event.target.closest('a[href]');
+    if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+    try { prefetchPage(new URL(anchor.href, location.href)); } catch (_) {}
+  }, { passive: true });
+  document.addEventListener('focusin', event => {
+    const anchor = event.target.closest && event.target.closest('a[href]');
+    if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+    try { prefetchPage(new URL(anchor.href, location.href)); } catch (_) {}
+  });
+  
   // Use the supplied IdeaWonder symbol as the browser tab and touch icon.
   const icon='/brand/ideawonder-icon.png';
   [['icon','image/png'],['shortcut icon','image/png'],['apple-touch-icon','image/png']].forEach(([rel,type])=>{
