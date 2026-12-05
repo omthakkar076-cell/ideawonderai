@@ -52,17 +52,19 @@
     '/contact':{name:'Contact Us'}
   };
   const page=pages[path];
-  if(page&&!document.querySelector('.iw-breadcrumb')){
-    const nav=document.createElement('nav');nav.className='iw-breadcrumb';nav.setAttribute('aria-label','Breadcrumb');
-    const parts=['<a href="/">Home</a>'];
-    if(page.group)parts.push('<span class="iw-breadcrumb-sep" aria-hidden="true">/</span><span class="iw-breadcrumb-group">Services</span>');
-    parts.push('<span class="iw-breadcrumb-sep" aria-hidden="true">/</span><span class="iw-breadcrumb-current" aria-current="page">'+page.name+'</span>');
-    nav.innerHTML='<div class="iw-breadcrumb-inner">'+parts.join('')+'</div>';
-    header.insertAdjacentElement('afterend',nav);
-
+  // Breadcrumb markup is present in the HTML for a stable first paint.
+  // Add only structured data here; never insert layout-affecting markup after render.
+  if(page&&!document.querySelector('script[data-iw-breadcrumb-schema]')){
     const items=[{'@type':'ListItem',position:1,name:'Home',item:location.origin+'/'}];
-    items.push({'@type':'ListItem',position:2,name:page.name,item:location.origin+path});
-    const schema=document.createElement('script');schema.type='application/ld+json';
+    if(page.group){
+      items.push({'@type':'ListItem',position:2,name:'Services',item:location.origin+'/services/seo-ai-search'});
+      items.push({'@type':'ListItem',position:3,name:page.name,item:location.origin+path});
+    }else{
+      items.push({'@type':'ListItem',position:2,name:page.name,item:location.origin+path});
+    }
+    const schema=document.createElement('script');
+    schema.type='application/ld+json';
+    schema.dataset.iwBreadcrumbSchema='true';
     schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items});
     document.head.appendChild(schema);
   }
