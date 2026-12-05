@@ -1,8 +1,5 @@
 (()=> {
-  const css='/brand/brand-consistency.css';
-  if(!document.querySelector('link[data-iw-brand]')) {
-    const l=document.createElement('link'); l.rel='stylesheet'; l.href=css; l.dataset.iwBrand='1'; document.head.appendChild(l);
-  }
+  // Shared stylesheet is linked in each page head to prevent a flash of unstyled navigation.
 
   // Keep navigation native and immediate; do not cover pages with an artificial loader.
   // Warm same-origin destinations when a visitor shows clear intent to navigate.
