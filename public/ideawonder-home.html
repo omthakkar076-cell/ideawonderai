@@ -433,14 +433,14 @@ footer .btn{background:linear-gradient(110deg,#fff,#eaf1ff);color:#1746d5;border
 <link rel="stylesheet" href="/brand/brand-consistency.css">
 
 <style id="iw-home-hero-visibility-fix">
-/* Prevent the three headline states and final CTA from flashing together
-   before the scrubbed GSAP timeline has initialized. */
-html:not(.motion) .film .caps .hcap:nth-child(n+2){display:none!important}
-html.motion .film .caps .hcap{position:absolute!important;left:0;right:0;top:0}
-html.motion .film .caps .hcap{visibility:hidden!important}
-html.motion .film .caps .hcap.is-active{visibility:visible!important}
+/* Reserve the final headline footprint before any scripts load.
+   This prevents the initial stacked-to-absolute layout jump on hard refresh. */
+.film .caps{position:relative;height:3.3em;margin-bottom:20px}
+.film .caps .hcap{position:absolute!important;left:0;right:0;top:0;width:100%;margin:0;visibility:hidden;opacity:0}
+.film .caps .hcap.is-active{visibility:visible;opacity:1}
+html.motion .film .caps .hcap{visibility:hidden!important;opacity:0!important}
+html.motion .film .caps .hcap.is-active{visibility:visible!important;opacity:1!important}
 html.motion #film-end{visibility:hidden;opacity:0;pointer-events:none}
-html.motion #film-end[style*="visibility: visible"]{pointer-events:auto}
 </style>
 <style id="iw-home-shared-shell">
 /* Homepage shell only: match the shared interior-page header and footer.
@@ -570,7 +570,7 @@ html.motion #film-end[style*="visibility: visible"]{pointer-events:auto}
       <div class="film-copy" id="film-copy">
         <div class="eyebrow">THE INTELLIGENCE BEHIND BUSINESS GROWTH</div>
         <h1 class="caps">
-          <span class="hcap">Be the Brand <em>They Find.</em></span>
+          <span class="hcap is-active">Be the Brand <em>They Find.</em></span>
           <span class="hcap">The Business <em>They Choose.</em></span>
           <span class="hcap">The Name <em>They Remember.</em></span>
         </h1>
