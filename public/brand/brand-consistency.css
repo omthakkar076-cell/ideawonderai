@@ -139,3 +139,47 @@ html.motion .cta .btn {
   filter: none !important;
   transition: none !important;
 }
+
+
+/* Match the homepage's navigation identity on every interior page. */
+#iw-site-header{
+  height:72px!important;
+  background:rgba(255,255,255,.88)!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  border-bottom:1px solid rgba(169,191,220,.3)!important;
+  box-shadow:none!important;
+  color:#14264b!important;
+}
+#iw-site-header .iw-nav-inner{width:min(1240px,calc(100% - 48px));gap:24px!important}
+#iw-site-header .iw-logo{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:1px!important;flex:none!important;padding:4px 10px 3px!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#101a31,#07101f)!important;box-shadow:0 5px 18px rgba(8,13,24,.16)!important;
+}
+#iw-site-header .iw-logo img{width:176px!important;height:58px!important;object-fit:contain!important}
+#iw-site-header .iw-logo:after{content:"IMAGINE MORE. GROW SMARTER.";display:block;color:#dbe6ff;font:600 7px/1.2 'Poppins',Arial,sans-serif;letter-spacing:.2em;margin-top:-5px}
+#iw-site-header .iw-links{gap:30px!important}
+#iw-site-header .iw-links a,#iw-site-header .iw-service-toggle{
+  font:500 14px 'Poppins',Arial,sans-serif!important;color:#14264b!important;padding:6px 0!important;
+}
+#iw-site-header .iw-links a:after,#iw-site-header .iw-service-toggle:after{background:#1d4ed8!important;height:1px!important;bottom:0!important}
+#iw-site-header .iw-dropdown{background:#fff!important;border:1px solid #a9bfdc!important;border-radius:0!important;box-shadow:0 30px 60px -20px rgba(8,13,24,.35)!important}
+#iw-site-header .iw-burger{color:#14264b!important}
+@media(max-width:980px){
+ #iw-site-header{height:72px!important}
+ #iw-site-header .iw-nav-inner{width:calc(100% - 32px)!important}
+ #iw-site-header .iw-logo img{width:158px!important;height:52px!important}
+ #iw-site-header .iw-links{top:72px!important}
+}
+@media(max-width:560px){#iw-site-header .iw-logo img{width:158px!important;height:52px!important}}
+
+/* Keep every interior-page footer identical to the homepage footer palette. */
+footer{
+ background:#080d18!important;
+ background-image:none!important;
+ color:#fff!important;
+}
+footer p,footer a,footer h5,footer small,footer span{color:inherit}
+footer h5{color:#a9bfdc!important}
+footer a:hover{color:#a9bfdc!important}
