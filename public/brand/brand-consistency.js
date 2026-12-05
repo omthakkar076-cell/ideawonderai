@@ -1,30 +1,8 @@
 (()=> {
   // Shared stylesheet is linked in each page head to prevent a flash of unstyled navigation.
 
-  // Keep navigation native and immediate; do not cover pages with an artificial loader.
-  // Warm same-origin destinations when a visitor shows clear intent to navigate.
-  const prefetched = new Set();
-  function prefetchPage(url) {
-    if (url.origin !== location.origin || url.pathname === location.pathname || prefetched.has(url.href)) return;
-    if (!/^https?:$/.test(url.protocol)) return;
-    prefetched.add(url.href);
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = url.href;
-    link.as = 'document';
-    document.head.appendChild(link);
-  }
-  document.addEventListener('pointerover', event => {
-    const anchor = event.target.closest && event.target.closest('a[href]');
-    if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
-    try { prefetchPage(new URL(anchor.href, location.href)); } catch (_) {}
-  }, { passive: true });
-  document.addEventListener('focusin', event => {
-    const anchor = event.target.closest && event.target.closest('a[href]');
-    if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
-    try { prefetchPage(new URL(anchor.href, location.href)); } catch (_) {}
-  });
-  
+  // Navigation uses normal document links. Avoid custom document prefetching.
+
   // Use the supplied IdeaWonder symbol as the browser tab and touch icon.
   const icon='/brand/ideawonder-icon.png';
   [['icon','image/png'],['shortcut icon','image/png'],['apple-touch-icon','image/png']].forEach(([rel,type])=>{
@@ -36,23 +14,31 @@
     const meta=document.createElement('meta');meta.name='theme-color';meta.content='#1446ff';document.head.appendChild(meta);
   }
 
-  const old=document.querySelector('#nav')||document.querySelector('body>nav');
-  if(old)old.remove();
-  const header=document.createElement('header');header.id='iw-site-header';header.innerHTML=`
-  <div class="iw-nav-inner">
-  <a class="iw-logo" href="/" aria-label="IdeaWonder AI home"><img src="/brand/ideawonder-logo-horizontal.webp" alt="IdeaWonder AI"></a>
-  <button class="iw-burger" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <ul class="iw-links">
-  <li class="iw-service"><button class="iw-service-toggle" type="button" aria-expanded="false">Services⌄</button><div class="iw-dropdown">
-  <a href="/services/seo-ai-search">SEO / AI Search</a><a href="/services/social-media-marketing">Social Media Marketing</a><a href="/services/performance-marketing">Performance Marketing</a><a href="/services/lead-generation">Lead Generation</a><a href="/services/business-automation">Business Automation</a></div></li>
-  <li><a href="/case-study">Case Study</a></li><li><a href="/blogs">Blog</a></li><li><a href="/contact">Contact Us</a></li></ul>
-  <a class="iw-cta" href="/contact">Build Your Growth Strategy</a></div>`;
-  document.body.prepend(header);
-  const path=location.pathname.replace(/\/$/,'')||'/';
-  header.querySelectorAll('.iw-links a').forEach(a=>{const p=a.getAttribute('href');if(p===path)a.setAttribute('aria-current','page')});
-  const burger=header.querySelector('.iw-burger');burger.addEventListener('click',()=>{const open=header.classList.toggle('iw-open');burger.setAttribute('aria-expanded',String(open));burger.textContent=open?'×':'☰'});
-  const toggle=header.querySelector('.iw-service-toggle');toggle.addEventListener('click',()=>{const li=toggle.closest('.iw-service');const open=li.classList.toggle('iw-expanded');toggle.setAttribute('aria-expanded',String(open))});
-
+  // Non-home pages render the shared header directly in HTML, before scripts run.
+  // The homepage retains its own static header. No JavaScript header replacement is used.
+  const header=document.querySelector('#iw-site-header');
+  if(header){
+    const path=location.pathname.replace(/\/$/,'')||'/';
+    header.querySelectorAll('.iw-links a').forEach(a=>{
+      if(a.getAttribute('href')===path)a.setAttribute('aria-current','page');
+    });
+    const burger=header.querySelector('.iw-burger');
+    if(burger)burger.addEventListener('click',()=>{
+      const open=header.classList.toggle('iw-open');
+      burger.setAttribute('aria-expanded',String(open));
+      burger.textContent=open?'×':'☰';
+    });
+    const toggle=header.querySelector('.iw-service-toggle');
+    if(toggle)toggle.addEventListener('click',()=>{
+      const li=toggle.closest('.iw-service');
+      const open=li.classList.toggle('iw-expanded');
+      toggle.setAttribute('aria-expanded',String(open));
+    });
+    header.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      header.classList.remove('iw-open');
+      if(burger){burger.setAttribute('aria-expanded','false');burger.textContent='☰';}
+    }));
+  }
   // Visible, accessible breadcrumbs and matching BreadcrumbList structured data.
   const pages={
     '/services/seo-ai-search':{name:'SEO & AI Search',group:'Services'},
