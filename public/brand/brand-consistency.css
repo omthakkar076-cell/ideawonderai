@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 :root{--iw-blue:#1446ff;--iw-blue-deep:#0a2bd0;--iw-ink:#0a0a0a;--iw-text:#23283d;--iw-muted:#5b6283;--iw-white:#fff;--iw-pale:#f2f6ff;--iw-line:#dbe5ff}
 html,body{font-family:'Inter',sans-serif!important;color:var(--iw-text)}
 h1,h2,h3,h4,h5,h6,.eyebrow,.section-label,.kicker{font-family:'Space Grotesk',sans-serif!important}
