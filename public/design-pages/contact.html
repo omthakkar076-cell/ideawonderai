@@ -237,6 +237,7 @@ nav a.logo img{display:block;width:205px;height:43px;object-fit:contain;object-p
 nav .brand-tagline{display:block;margin:0 0 0 2px;color:#6b9cff;font-size:7px;font-weight:800;letter-spacing:.19em;line-height:1.2;white-space:nowrap}
 @media(max-width:760px){nav a.logo img{width:165px;height:36px}nav .brand-tagline{font-size:6px;letter-spacing:.15em}}
 </style>
+<style id="iw-early-nav-guard">#nav,body>nav{visibility:hidden!important;pointer-events:none!important}</style><script src="/brand/brand-consistency.js" defer></script>
 </head>
 <body>
 <div id="prog"></div>
@@ -475,6 +476,5 @@ document.addEventListener('mousemove',e=>{const s=e.target.closest&&e.target.clo
  if(s){const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}});
 $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 </script>
-<script src="/brand/brand-consistency.js"></script>
 </body>
 </html>
