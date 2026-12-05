@@ -89,3 +89,17 @@ body{padding-top:0!important}
   .panel { padding:20px!important; }
   .pillars { gap:12px!important; }
 }
+
+
+/* Shared breadcrumbs, injected on every interior page */
+.iw-breadcrumb{position:relative;z-index:100;display:block;width:100%;margin:76px 0 0;padding:13px 24px;background:#fff;border-bottom:1px solid #edf1fb}
+.iw-breadcrumb-inner{width:min(1240px,100%);margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px;font:500 12px/1.5 'Inter',sans-serif;color:#65708b;letter-spacing:.01em}
+.iw-breadcrumb a{color:#3156c9;text-decoration:none;transition:color .2s}
+.iw-breadcrumb a:hover{color:#0a2bd0;text-decoration:underline}
+.iw-breadcrumb-sep{color:#a6afc4}
+.iw-breadcrumb-group{color:#65708b}
+.iw-breadcrumb-current{color:#18233b;font-weight:650}
+@media(max-width:760px){
+ .iw-breadcrumb{margin-top:70px;padding:11px 18px}
+ .iw-breadcrumb-inner{font-size:11px;gap:7px}
+}
