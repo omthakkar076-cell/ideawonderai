@@ -1062,7 +1062,7 @@ tl.to(px,{n:q.length,duration:1.6,onUpdate:function(){typed.textContent=q.slice(
   .to('.rank',{scale:1,duration:.4,ease:'back.out(2)'},3.7);
 
 /* caption 1 -> 2 */
-tl.to(cap[0],{autoAlpha:0,y:-40,duration:.5},3.8).to(cap[1],{autoAlpha:1,y:0,duration:.5},4);
+tl.to(cap[0],{autoAlpha:0,y:-40,duration:.5},3.8).to(cap[1],{autoAlpha:1,y:0,duration:.5},4.3);
 
 /* scene 2: chosen */
 tl.to(scr[0],{autoAlpha:0,y:-30,scale:.97,duration:.6},4)
@@ -1073,7 +1073,7 @@ tl.to(scr[0],{autoAlpha:0,y:-30,scale:.97,duration:.6},4)
   .to('.chips2 span',{autoAlpha:1,y:0,duration:.3,stagger:.12},6.5);
 
 /* caption 2 -> 3 */
-tl.to(cap[1],{autoAlpha:0,y:-40,duration:.5},6.9).to(cap[2],{autoAlpha:1,y:0,duration:.5},7.1);
+tl.to(cap[1],{autoAlpha:0,y:-40,duration:.5},6.9).to(cap[2],{autoAlpha:1,y:0,duration:.5},7.4);
 
 /* scene 3: remembered */
 tl.to(scr[1],{autoAlpha:0,y:-30,scale:.97,duration:.6},7)
@@ -1085,7 +1085,7 @@ tl.to(scr[1],{autoAlpha:0,y:-30,scale:.97,duration:.6},7)
 
 /* finish */
 tl.to('#film-copy',{autoAlpha:0,y:-30,duration:.6},8.9)
-  .to(end,{autoAlpha:1,y:0,duration:.8,ease:'power2.out'},9.3)
+  .to(end,{autoAlpha:1,y:0,duration:.8,ease:'power2.out'},9.5)
   .to({},{duration:.01},10.6);
 
 $$('.scrub-words').forEach(function(h){
