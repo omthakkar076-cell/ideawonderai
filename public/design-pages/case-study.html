@@ -276,11 +276,24 @@ nav .brand-tagline{display:block;margin:0 0 0 2px;color:#6b9cff;font-size:7px;fo
 <symbol id="s-heart" viewBox="0 0 100 100"><path fill="currentColor" d="M50 90C20 66 6 48 6 30a22 22 0 0 1 44-6 22 22 0 0 1 44 6c0 18-14 36-44 60z"/></symbol>
 </defs></svg>
 
-<nav>
-  <a class="logo" href="/"><img src="/brand/ideawonder-logo-horizontal.png" alt="IdeaWonder AI" onerror="this.replaceWith(document.createTextNode('IdeaWonder AI'))"><span class="brand-tagline">IMAGINE MORE. GROW SMARTER.</span></a>
-  <ul><li><a href="/">About</a></li><li><a href="/services/seo-ai-search">Services</a></li><li><a class="on" href="/case-study">Case Studies</a></li><li><a href="/blogs">Blog</a></li><li><a href="/contact">Contact</a></li></ul>
-  <a class="btn pri sm" href="/contact">Build Your Growth Strategy</a>
-</nav>
+<header id="iw-site-header">
+  <div class="iw-nav-inner">
+    <a class="iw-logo" href="/" aria-label="IdeaWonder AI home"><img src="/brand/ideawonder-logo-horizontal.png" alt="IdeaWonder AI"></a>
+    <button class="iw-burger" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="iw-links">
+      <li class="iw-service"><button class="iw-service-toggle" type="button" aria-expanded="false">Services⌄</button><div class="iw-dropdown">
+        <a href="/services/seo-ai-search">SEO / AI Search</a>
+        <a href="/services/social-media-marketing">Social Media Marketing</a>
+        <a href="/services/performance-marketing">Performance Marketing</a>
+        <a href="/services/lead-generation">Lead Generation</a>
+        <a href="/services/business-automation">Business Automation</a>
+      </div></li>
+      <li><a href="/case-study">Case Study</a></li><li><a href="/blogs">Blog</a></li><li><a href="/contact">Contact Us</a></li>
+    </ul>
+    <a class="iw-cta" href="/contact">Build Your Growth Strategy</a>
+  </div>
+</header>
+
 
 <!-- ============ HERO ============ -->
 <section class="lt hero">
