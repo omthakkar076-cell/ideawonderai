@@ -337,6 +337,7 @@ nav a.logo img{display:block;width:205px;height:43px;object-fit:contain;object-p
 nav .brand-tagline{display:block;margin:0 0 0 2px;color:#6b9cff;font-size:7px;font-weight:800;letter-spacing:.19em;line-height:1.2;white-space:nowrap}
 @media(max-width:760px){nav a.logo img{width:165px;height:36px}nav .brand-tagline{font-size:6px;letter-spacing:.15em}}
 </style>
+<style id="iw-early-nav-guard">#nav,body>nav{visibility:hidden!important;pointer-events:none!important}</style><script src="/brand/brand-consistency.js" defer></script>
 </head>
 <body>
 <div id="prog"></div>
@@ -848,6 +849,5 @@ const vcs=$$('.vc');
 $$('#vcards .spot').forEach(c=>{c.addEventListener('mouseenter',()=>{const k=c.dataset.k;vcs.forEach(v=>v.classList.toggle('hl',v.dataset.k===k||k==='3'))});c.addEventListener('mouseleave',()=>vcs.forEach(v=>v.classList.remove('hl')))});
 vcs.forEach(v=>{v.addEventListener('mouseenter',()=>v.classList.add('hl'));v.addEventListener('mouseleave',()=>v.classList.remove('hl'))});
 </script>
-<script src="/brand/brand-consistency.js"></script>
 </body>
 </html>
