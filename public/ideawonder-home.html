@@ -437,7 +437,8 @@ footer .btn{background:linear-gradient(110deg,#fff,#eaf1ff);color:#1746d5;border
    before the scrubbed GSAP timeline has initialized. */
 html:not(.motion) .film .caps .hcap:nth-child(n+2){display:none!important}
 html.motion .film .caps .hcap{position:absolute!important;left:0;right:0;top:0}
-html.motion .film .caps .hcap:nth-child(n+2){visibility:hidden;opacity:0}
+html.motion .film .caps .hcap{visibility:hidden!important}
+html.motion .film .caps .hcap.is-active{visibility:visible!important}
 html.motion #film-end{visibility:hidden;opacity:0;pointer-events:none}
 html.motion #film-end[style*="visibility: visible"]{pointer-events:auto}
 </style>
@@ -1041,6 +1042,7 @@ var cap=$$('.hcap'),scr=$$('.scr'),dev=$('#dev'),iw=$('.res.iw'),r0=$('.res.r0')
     nts=$$('.nt'),end=$('#film-end'),pl=$$('#prog li');
 
 gsap.set(cap.slice(1),{autoAlpha:0,y:40});
+cap.forEach(function(el,i){el.classList.toggle('is-active',i===0)});
 gsap.set([scr[1],scr[2]],{autoAlpha:0,y:30,scale:.97});
 gsap.set(dev,{rotationY:-18,rotationX:9,scale:.88});
 gsap.set(rowAll,{autoAlpha:0});
@@ -1054,7 +1056,7 @@ gsap.set('#stfill',{scaleX:0});
 gsap.set(end,{autoAlpha:0,y:40});
 
 var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.8,
-  onUpdate:function(s){var t=s.progress*10.6,i=t<3.9?0:t<6.9?1:2;pl.forEach(function(l,k){l.classList.toggle('on',k===i)});}}});
+  onUpdate:function(s){var t=s.progress*10.6,i=t<4.3?0:t<7.4?1:2;cap.forEach(function(el,k){el.classList.toggle('is-active',k===i)});var pi=t<3.9?0:t<6.9?1:2;pl.forEach(function(l,k){l.classList.toggle('on',k===pi)});}}});
 
 /* camera */
 tl.to(dev,{rotationY:-8,rotationX:5,scale:1,duration:3.8},0)
