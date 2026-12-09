@@ -980,17 +980,17 @@ function showSvc(i){const s=services[i];
  $('#panel').innerHTML=`<div class="pico"><div class="r"></div><div class="main">${main}</div><div class="mini" style="top:2px;right:8px">${ic('spark')}</div><div class="mini" style="bottom:6px;left:0">${ic('check')}</div></div><h3>${s.t}</h3><p class="stl">${s.s}</p><p class="d">${s.d}</p>${s.row?`<div class="lrow">${s.row.map(k=>`<span class="lgt">${logo(k)}</span>`).join('')}</div>`:''}<p style="font-weight:600;margin-bottom:14px">${s.h}</p><ul class="lst">${s.l.map((x,k)=>`<li style="--i:${k}">${x}</li>`).join('')}</ul>${s.n?`<p class="pnote">${s.n}</p>`:''}<div class="deliv"><b>Best suited for</b>${s.r}</div>`}
 $('#tabs').innerHTML=services.map((s,i)=>`<button class="tab ${i?'':'on'}" data-i="${i}">${s.lg?`<span class="tl2">${logo(s.lg)}</span>`:ic(s.ico)}<span>${s.t}</span></button>`).join('');
 showSvc(0);
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');showSvc(+b.dataset.i)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$( '.tab' ).forEach(t=>t.classList.remove('on'));b.classList.add('on');showSvc(+b.dataset.i)});
 
 /* pillars */
-const setPil=el=>{$('.pil').forEach(p=>p.classList.toggle('on',p===el))};
-$('.pil').forEach(p=>{p.addEventListener('click',()=>setPil(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)setPil(p)})});
+const setPil=el=>{$$( '.pil' ).forEach(p=>p.classList.toggle('on',p===el))};
+$$( '.pil' ).forEach(p=>{p.addEventListener('click',()=>setPil(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)setPil(p)})});
 
 /* faq */
 document.addEventListener('click',e=>{const c=e.target.closest('.fq');if(c)c.classList.toggle('open')});
 
 /* split headings */
-$('.split').forEach(el=>{
+$$( '.split' ).forEach(el=>{
  const walk=n=>[...n.childNodes].forEach(c=>{
   if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='w';w.innerHTML=`<span>${t}</span>`;f.append(w)});c.replaceWith(f)}
   else if(c.nodeType===1)walk(c)});
@@ -999,10 +999,10 @@ $('.split').forEach(el=>{
 
 /* observers */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$('.rv,.split,.calwrap,#dots2,#journey').forEach(el=>io.observe(el));
+$$( '.rv,.split,.calwrap,#dots2,#journey' ).forEach(el=>io.observe(el));
 
 /* count-up for hero KPIs */
-function runCount(){$('.kpi b').forEach(b=>{const to=+b.dataset.to,dec=+b.dataset.dec||0,pre=b.dataset.pre||'',suf=b.dataset.suf||'',t0=performance.now();
+function runCount(){$$( '.kpi b' ).forEach(b=>{const to=+b.dataset.to,dec=+b.dataset.dec||0,pre=b.dataset.pre||'',suf=b.dataset.suf||'',t0=performance.now();
  const tick=t=>{const k=Math.min((t-t0)/1500,1),v=to*(1-Math.pow(1-k,3));b.textContent=pre+v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
 
 /* HERO STORY */
@@ -1012,14 +1012,14 @@ function storyUpdate(){
  const p=Math.min(Math.max(-r.top/total,0),.9999),s=Math.floor(p*N);
  stage.style.setProperty('--p',p.toFixed(4));
  if(s!==cur){const prev=cur;cur=s;stage.dataset.s=s;
-  $('#stage .e').forEach(el=>{const i=+el.dataset.in,o=el.dataset.out?+el.dataset.out:99;el.classList.toggle('on',s>=i&&s<o)});
-  $('.copy').forEach((c,i)=>c.classList.toggle('on',i===s));
-  $('.dots i').forEach((d,i)=>d.classList.toggle('on',i<=s));
+  $$( '#stage .e' ).forEach(el=>{const i=+el.dataset.in,o=el.dataset.out?+el.dataset.out:99;el.classList.toggle('on',s>=i&&s<o)});
+  $$( '.copy' ).forEach((c,i)=>c.classList.toggle('on',i===s));
+  $$( '.dots i' ).forEach((d,i)=>d.classList.toggle('on',i<=s));
   if(s===2&&prev!==2)runCount();}
 }
 
 /* SCROLL */
-const fls=$('.fl'),sts=$('.st');
+const fls=$$('.fl'),sts=$$('.st');
 function onScroll(){
  const h=document.documentElement;
  $('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
@@ -1037,7 +1037,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 /* pointer fx */
 document.addEventListener('mousemove',e=>{const s=e.target.closest&&e.target.closest('.spot');
  if(s){const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}});
-$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+$$( '.mag' ).forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 </script>
 <script src="/brand/lead-popup.js" defer></script>
 </body>
