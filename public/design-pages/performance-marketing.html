@@ -357,7 +357,7 @@ footer .cta-strip a.btn.pri{background:var(--blue);color:#fff;border-color:var(-
 @media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.split .w span{opacity:1!important;transform:none!important}.e.on{opacity:1}.bars i{height:var(--h)}}
 </style>
-<style>.plg.up{display:block}.plg.up img{width:100%;height:100%;object-fit:contain;display:block}
+<style>.plg.up{display:block}.plg.up img,.plg.up svg{width:100%;height:100%;object-fit:contain;display:block}
 /* Original IdeaWonder brand lockup: tagline sits below the logo */
 nav a.logo{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;line-height:1!important}
 nav a.logo img{display:block;width:205px;height:43px;object-fit:contain;object-position:left center}
@@ -868,6 +868,8 @@ const P={
  am:{n:'Amazon',bi:'amazon'}
 };
 const logo=k=>{const p=P[k];
+ if(k==='li')return `<span class="plg up" role="img" aria-label="LinkedIn logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#0A66C2" d="M7 4h34a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path fill="#fff" d="M13 19h6v18h-6zm3-8a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm7 8h5.7v2.5h.1c.8-1.5 2.8-3.1 5.8-3.1 6.2 0 7.4 4.1 7.4 9.4V37h-6v-8.2c0-2 0-4.6-2.9-4.6s-3.3 2.2-3.3 4.5V37h-6V19Z"/></svg></span>`;
+ if(k==='oa')return `<span class="plg up" role="img" aria-label="OpenAI logo"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#10A37F" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7.2a8 8 0 0 1 7.8 6.2l2.8 1.6a8 8 0 0 1 3.9 9.6l-1 3.1a8 8 0 0 1-5.8 9.1l-3.3.2a8 8 0 0 1-8.4 2.3l-2.8-1.6a8 8 0 0 1-3.9-9.6l1-3.1a8 8 0 0 1 5.8-9.1l3.3-.2A8 8 0 0 1 24 7.2Z"/><path d="m24 7.2.1 10.1 8.7 5m5.7 2.3-8.8-5.1-8.7 5m-8.7 5.1 8.8-5.1V14.4m-2.9 23.1 2.9-10.1-8.7-5m17.4 10.1-8.7-5v10.1"/></svg></span>`;
  const src=UP[k]||(p.bi==='chatgpt'?'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/chatgpt.svg':BI+p.bi+'.svg');
  return `<span class="plg up" role="img" aria-label="${p.n} logo"><img src="${src}" alt=""></span>`};
 function fixLogos(){}
