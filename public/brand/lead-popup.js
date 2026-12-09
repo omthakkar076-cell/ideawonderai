@@ -35,7 +35,7 @@ const serviceValues=['SEO & AI Search Optimisation (SEO, AEO, GEO, LLMO)','Socia
 const options=serviceValues.map(v=>'<option value="'+v.replace(/&/g,'&amp;')+'" '+(v===page.service?'selected':'')+'>'+v.replace(/&/g,'&amp;')+'</option>').join('');
 const popup=document.createElement('div');popup.id='iw-lead-popup';
 popup.innerHTML=
-'<section class="iw-dialog" role="dialog" aria-modal="true" aria-labelledby="iw-popup-title" aria-describedby="iw-popup-sub">'+
+'<div class="iw-dialog" role="dialog" aria-modal="true" aria-labelledby="iw-popup-title" aria-describedby="iw-popup-sub">'+
 '<div class="iw-topline"></div><button class="iw-close" type="button" aria-label="Close enquiry form">&times;</button><div class="iw-inner">'+
 '<div class="iw-form-wrap"><div class="iw-kicker">A QUICK GROWTH CONVERSATION</div>'+
 '<h2 id="iw-popup-title">'+page.heading+'</h2><p class="iw-sub" id="iw-popup-sub">'+page.sub+'</p>'+
@@ -51,15 +51,17 @@ popup.innerHTML=
 '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px">'+
 '<input type="hidden" name="source" value="IdeaWonder AI Website Popup - '+page.name+'"><input type="hidden" name="pageUrl" value="'+location.href+'">'+
 '<button class="iw-submit" type="submit"><span>Submit enquiry</span><span aria-hidden="true">→</span></button><p class="iw-privacy">Your details are sent securely and used only to respond to your enquiry.</p></form></div>'+
-'<div class="iw-success" hidden><div class="iw-success-mark" aria-hidden="true">✓</div><h3>Thank you.</h3><p>Your enquiry has been received. We’ll review the details and get back to you with a suitable next step.</p></div></div></section>';
+'<div class="iw-success" hidden><div class="iw-success-mark" aria-hidden="true">✓</div><h3>Thank you.</h3><p>Your enquiry has been received. We’ll review the details and get back to you with a suitable next step.</p></div></div></div>';
 document.body.appendChild(popup);
 const form=popup.querySelector('#iw-popup-form'),closeButton=popup.querySelector('.iw-close');
 let opened=false,previousFocus=null;
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 function closePopup(){if(!opened)return;popup.classList.remove('iw-open');document.body.style.overflow='';opened=false;if(previousFocus&&previousFocus.focus)previousFocus.focus({preventScroll:true})}
-function onScroll(){if(scrollY>=Math.max(320,innerHeight))openPopup()}
+let timer=null,triggersArmed=false;
+function onScroll(){if(triggersArmed&&scrollY>=Math.max(320,innerHeight))openPopup()}
 function openPopup(){if(opened)return;try{if(sessionStorage.getItem(key)==='1')return;sessionStorage.setItem(key,'1')}catch(e){}opened=true;previousFocus=document.activeElement;popup.classList.add('iw-open');document.body.style.overflow='hidden';setTimeout(()=>popup.querySelector('#iwp-name').focus({preventScroll:true}),120);removeEventListener('scroll',onScroll);clearTimeout(timer)}
-const timer=setTimeout(openPopup,4000);addEventListener('scroll',onScroll,{passive:true});
+function armPopupTriggers(){if(triggersArmed)return;triggersArmed=true;timer=setTimeout(openPopup,4000);addEventListener('scroll',onScroll,{passive:true});}
+if(document.readyState==='complete')armPopupTriggers();else window.addEventListener('load',armPopupTriggers,{once:true});
 closeButton.addEventListener('click',closePopup);popup.addEventListener('click',e=>{if(e.target===popup)closePopup()});
 document.addEventListener('keydown',e=>{if(!opened)return;if(e.key==='Escape')closePopup();if(e.key==='Tab'){const items=[...popup.querySelectorAll('button:not(:disabled),input:not([type="hidden"]),select,textarea')].filter(el=>el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 function validate(){let valid=true;form.querySelectorAll('[required]').forEach(field=>{const good=field.type==='email'?emailOk(field.value):field.value.trim()!=='';field.closest('.iw-field').classList.toggle('iw-bad',!good);if(!good)valid=false});if(!valid){const first=form.querySelector('.iw-bad input,.iw-bad select');if(first)first.focus()}return valid}
